@@ -1,0 +1,1201 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc, fit, backgrounds}
+
+% Page Geometry as specified in GNDEC guidelines
+\geometry{
+    a4paper,
+    left=3.5cm,
+    right=1.25cm,
+    top=2.5cm,
+    bottom=1.25cm
+}
+
+% Line Spacing
+\doublespacing 
+
+% Header and Footer setup
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\raisebox{0.9cm}{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\footskip}{1.2cm}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\raisebox{0.7cm}{\thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0},
+    pdftitle={Workforce Optimization System - Major Project Report},
+    pdfauthor={Atul Kumar, Gursimran Kaur, Daljit Kaur}
+}
+
+% Table caption at BOTTOM, figure caption at BOTTOM as requested
+\captionsetup[table]{position=bottom, skip=8pt}
+\captionsetup[figure]{position=bottom, skip=8pt}
+
+% =========================================================================
+% CHAPTER AND SECTION SPACING OPTIMIZATION (titlesec)
+% Reduces excessive space above/below chapter and between number and title
+% =========================================================================
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{18pt}{22pt}\selectfont\bfseries}
+  {\chaptertitlename\ \thechapter}{4pt}{\fontsize{18pt}{22pt}\selectfont\bfseries}
+\titlespacing*{\chapter}{0pt}{-25pt}{15pt}
+
+\titleformat{\section}
+  {\normalfont\fontsize{14pt}{18pt}\selectfont\bfseries}
+  {\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\begin{document}
+
+% =========================================================================
+% TITLE PAGE / INNER COVER
+% =========================================================================
+\begin{titlepage}
+    \centering
+    \thispagestyle{empty}
+    
+    {\fontsize{24pt}{28pt}\selectfont \bfseries
+    WORKFORCE OPTIMIZATION SYSTEM \par}
+    \vspace{0.4cm}
+    
+    {\fontsize{14pt}{18pt}\selectfont \bfseries
+    MAJOR PROJECT REPORT \par}
+    \vspace{0.5cm}
+    
+    {\fontsize{12pt}{14pt}\selectfont
+    SUBMITTED IN PARTIAL FULFILMENT OF THE REQUIREMENTS\\
+    FOR THE AWARD OF THE DEGREE OF\par}
+    \vspace{0.6cm}
+    
+    {\fontsize{14pt}{18pt}\selectfont \bfseries
+    BACHELOR OF TECHNOLOGY \\
+    \fontsize{14pt}{18pt}\selectfont (Computer Science and Engineering) \par}
+    \vspace{1.2cm}
+    
+    % College Logo
+    \IfFileExists{logo.png}{%
+        \includegraphics[width=0.32\textwidth]{logo.png}\par
+    }{%
+        \begin{tikzpicture}
+            \draw[thick, fill=blue!5] (0,0) rectangle (4, 3);
+            \node at (2, 1.8) {\bfseries \fontsize{12pt}{14pt}\selectfont GNDEC};
+            \node at (2, 1.2) {\fontsize{9pt}{11pt}\selectfont College Logo};
+            \node at (2, 0.6) {\fontsize{8pt}{10pt}\selectfont [logo.png]};
+        \end{tikzpicture}\par
+    }
+    \vspace{1.2cm}
+    
+    {\fontsize{14pt}{18pt}\selectfont
+    \noindent
+    \begin{minipage}[t]{0.58\textwidth}
+        \raggedright
+        \textbf{Submitted By:} \\[0.2cm]
+        \textbf{Atul Kumar} (URN: 2302487) \\
+        \textbf{Gursimran Kaur} (URN: 2435227) \\
+        \textbf{Daljit Kaur} (URN: 2302504) \\
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.38\textwidth}
+        \raggedright
+        \textbf{Under the Guidance Of:} \\[0.2cm]
+        \textbf{Dr. Vivek Thapar} \\
+        \textit{Associate Professor} \\
+        \textit{Department of CSE}
+    \end{minipage}}
+    
+    \vspace{1.5cm}
+    
+    {\fontsize{14pt}{18pt}\selectfont \bfseries
+    DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING\\
+    GURU NANAK DEV ENGINEERING COLLEGE\\
+    LUDHIANA, 141006 \par}
+    
+    \vspace{0.3cm}
+    {\fontsize{12pt}{14pt}\selectfont NOVEMBER, 2026 \par}
+    
+\end{titlepage}
+
+% =========================================================================
+% PRELIMINARY PAGES (ROMAN NUMBERING)
+% =========================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+\setlength{\footskip}{1.5cm}
+
+\newpage
+
+% -------------------------------------------------------------------------
+% ABSTRACT
+% -------------------------------------------------------------------------
+\begin{center}
+    {\fontsize{16pt}{18pt}\selectfont\textbf{ABSTRACT}}
+\end{center}
+\vspace{0.3cm}
+
+\noindent Managing day-to-day employee operations like shifts, attendance, and leave approvals manually takes a lot of time and often leads to administrative errors. In many organizations, supervisors still depend on paper registers, standalone Excel sheets, and physical leave slips. These traditional methods make it difficult to know who is present on the floor in real time, lead to attendance disputes, and make shift scheduling slow. When managers do not have an organized record of employee skills, assigning the right worker to critical machinery or project tasks becomes challenging.
+
+\noindent To solve these problems, we developed the \textbf{Workforce Optimization System}, a full-stack web application built using MongoDB, Express.js, React, and Node.js (MERN stack). The platform brings attendance logging, shift rostering, skill tracking, and leave management together into a single web dashboard. It supports three distinct user roles---Admin, Manager, and Employee---so that each user sees only the options and data relevant to their role.
+
+\noindent Key features include a live digital clock widget for accurate clock-in and clock-out timestamps, a visual shift roster supporting morning, evening, and night shifts, a skill matrix categorizing competencies into Novice, Intermediate, and Expert levels, and a leave approval module where supervisors can approve or reject requests with one click. Passwords are securely hashed with bcrypt, and user sessions are managed using JSON Web Tokens (JWT). The dashboard also includes interactive charts created with Recharts, displaying live attendance percentages and workforce availability.
+
+\noindent Functional testing showed that the system eliminates manual record-keeping, prevents proxy attendance, and gives managers clear, real-time visibility of their workforce.
+
+\newpage
+
+% -------------------------------------------------------------------------
+% ACKNOWLEDGEMENT
+% -------------------------------------------------------------------------
+\begin{center}
+    {\fontsize{16pt}{18pt}\selectfont\textbf{ACKNOWLEDGEMENT}}
+\end{center}
+\vspace{0.3cm}
+
+\noindent We express our deepest gratitude to \textbf{Dr. Sehijpal Singh}, Principal, Guru Nanak Dev Engineering College (GNDEC), Ludhiana, for providing the necessary institutional infrastructure, encouraging atmosphere and academic facilities to carry out this major project work successfully.
+
+\noindent We are profoundly grateful to \textbf{Dr. Kiran Jyoti}, Head of the Department of Computer Science and Engineering, GNDEC Ludhiana, for her steadfast encouragement, administrative facilitation and valuable insights throughout the duration of this curriculum project.
+
+\noindent We convey our profound sense of reverence and sincere gratitude to our esteemed project guide, \textbf{Dr. Vivek Thapar}, Associate Professor, Department of Computer Science and Engineering. His insightful critique, expert technical guidance, meticulous reviews and perpetual encouragement were instrumental in steering this project from conceptual formulation to successful technical realization.
+
+\noindent We also extend our warm thanks to all faculty members, technical lab staff and colleagues of the Computer Science and Engineering Department for their direct and indirect support, technical discussions and constructive suggestions. Finally, we thank our parents and peers whose constant moral support and patience enabled the successful completion of this endeavor.
+
+\vspace{1.2cm}
+
+\noindent
+\textbf{Atul Kumar} (URN: 2302487)\\
+\textbf{Gursimran Kaur} (URN: 2435227)\\
+\textbf{Daljit Kaur} (URN: 2302504)\\
+
+\newpage
+
+% -------------------------------------------------------------------------
+% LIST OF FIGURES
+% -------------------------------------------------------------------------
+\begin{center}
+    {\fontsize{16pt}{18pt}\selectfont\textbf{LIST OF FIGURES}}
+\end{center}
+
+\begin{table}[H]
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{15pt}
+    \centering
+    {\fontsize{14pt}{16pt}\selectfont
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l >{\raggedright\arraybackslash}p{9cm} r }
+        \toprule
+        \textbf{Fig. No.} & \textbf{Figure Description} & \textbf{Page No.} \\
+        \midrule
+        3.1 & Multi-Tier Client-Server System Architecture & 15 \\
+        3.2 & Data Flow Diagram (DFD) Level 0 -- Context Diagram & 16 \\
+        3.3 & Data Flow Diagram (DFD) Level 1 -- Functional Decomposition & 17 \\
+        3.4 & Entity-Relationship (ER) Diagram & 19 \\
+        3.5 & System Execution and Authentication Flowchart & 20 \\
+        5.1 & Login Screen & 29 \\
+        5.2 & Dashboard Screen & 30 \\
+        5.3 & Employee Directory Screen & 30 \\
+        5.4 & Attendance Management Screen & 31 \\
+        5.5 & Live Performance Analytics Screen & 31 \\
+        5.6 & Workforce Roster Screen & 32 \\
+        5.7 & Employee Skill Matrix Screen & 32 \\
+        5.8 & Leave Management Screen & 33 \\
+        5.9 & Automated Report Generation Screen & 33 \\
+        5.10 & Employee Profile Screen & 34 \\
+        5.11 & Attendance Distribution Analysis Chart & 35 \\
+        5.12 & Workforce Metrics and Resource Catalog Chart & 36 \\
+        \bottomrule
+    \end{tabular*}}
+\end{table}
+
+\newpage
+
+% -------------------------------------------------------------------------
+% LIST OF TABLES
+% -------------------------------------------------------------------------
+\begin{center}
+    {\fontsize{16pt}{18pt}\selectfont\textbf{LIST OF TABLES}}
+\end{center}
+
+\begin{table}[H]
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{15pt}
+    \centering
+    {\fontsize{14pt}{16pt}\selectfont
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l >{\raggedright\arraybackslash}p{9cm} r}
+        \toprule
+        \textbf{Table No.} & \textbf{Table Description} & \textbf{Page No.} \\
+        \midrule
+        2.1 & System User Roles and Access Responsibilities & 9 \\
+        3.1 & User Collection Schema Specification & 18 \\
+        3.2 & Attendance Collection Schema Specification & 18 \\
+        3.3 & Skill Collection Schema Specification & 18 \\
+        3.4 & Leave Collection Schema Specification & 19 \\
+        4.1 & Project Implementation Schedule & 23 \\
+        4.2 & Comprehensive Functional Test Cases (TC01--TC12) & 25 \\
+        5.1 & Sample System Workforce Statistics & 34 \\
+        \bottomrule
+    \end{tabular*}}
+\end{table}
+
+\newpage
+
+% -------------------------------------------------------------------------
+% TABLE OF CONTENTS (PAGE 1)
+% -------------------------------------------------------------------------
+\begin{center}
+    {\fontsize{16pt}{18pt}\selectfont\textbf{TABLE OF CONTENTS}}
+\end{center}
+
+\vspace{0.8cm}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{20pt}
+
+{\centering
+\fontsize{14pt}{16pt}\selectfont
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+    \toprule
+    \textbf{Contents} & \textbf{Page No.} \\
+    \midrule
+    \textbf{\textit{Abstract}} & \textbf{\textit{i}} \\
+    \textbf{\textit{Acknowledgement}} & \textbf{\textit{ii}} \\
+    \textbf{\textit{List of Figures}} & \textbf{\textit{iii}} \\
+    \textbf{\textit{List of Tables}} & \textbf{\textit{iv}} \\
+    \textbf{\textit{Table of Contents}} & \textbf{\textit{v}} \\
+    \textbf{Chapter 1: Introduction} & \textbf{1} \\
+    \hspace{2.4cm}1.1 Introduction to Project & 1 \\
+    \hspace{2.4cm}1.2 Project Category & 2 \\
+    \hspace{2.4cm}1.3 Objectives & 2 \\
+    \hspace{2.4cm}1.4 Problem Formulation & 3 \\
+    \hspace{2.4cm}1.5 Identification/Reorganization of Need & 3 \\
+    \hspace{2.4cm}1.6 Existing System & 4 \\
+    \hspace{2.4cm}1.7 Proposed System & 4 \\
+    \hspace{2.4cm}1.8 Unique Features of the System & 5 \\
+    \textbf{Chapter 2: Requirement Analysis and System Specification} & \textbf{6} \\
+    \hspace{2.4cm}2.1 Feasibility Study & 6 \\
+    \hspace{2.4cm}2.2 Software Requirement Specification Document & 7 \\
+    \hspace{2.4cm}2.3 Validation & 10 \\
+    \hspace{2.4cm}2.4 Expected Hurdles & 10 \\
+    \hspace{2.4cm}2.5 SDLC Model to be Used & 11 \\
+\end{tabular*}\par}
+
+\newpage
+
+% -------------------------------------------------------------------------
+% TABLE OF CONTENTS (PAGE 2)
+% -------------------------------------------------------------------------
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{20pt}
+
+{\centering
+\fontsize{14pt}{16pt}\selectfont
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r }
+    \toprule
+    \textbf{Contents} & \textbf{Page No.} \\
+    \midrule
+    \addlinespace[0.5cm]
+    \textbf{Chapter 3: System Design} & \textbf{13} \\
+    \hspace{2.4cm}3.1 Design Approach & 13 \\
+    \hspace{2.4cm}3.2 Detail Design & 13 \\
+    \hspace{2.4cm}3.3 System Design Using Structured Tools & 14 \\
+    \hspace{2.4cm}3.4 User Interface Design & 17 \\
+    \hspace{2.4cm}3.5 Database Design & 17 \\
+    \hspace{2.4cm}3.6 Methodology & 19 \\
+    \textbf{Chapter 4: Implementation, Testing and Maintenance} & \textbf{21} \\
+    \hspace{2.4cm}4.1 Introduction to Tools and Technologies & 21 \\
+    \hspace{2.4cm}4.2 Coding Standards & 23 \\
+    \hspace{2.4cm}4.3 Project Scheduling Tools & 24 \\
+    \hspace{2.4cm}4.4 Testing Techniques and Test Plans & 24 \\
+    \hspace{2.4cm}4.5 System Maintenance & 27 \\
+    \textbf{Chapter 5: Results and Discussions} & \textbf{28} \\
+    \hspace{2.4cm}5.1 User Interface Representation & 28 \\
+    \hspace{2.4cm}5.2 Snapshots with Details & 28 \\
+    \hspace{2.4cm}5.3 Backend Database Representation & 34 \\
+    \textbf{Chapter 6: Conclusion and Future Scope} & \textbf{37} \\
+    \hspace{2.4cm}6.1 Conclusion & 37 \\
+    \hspace{2.4cm}6.2 Future Scope & 38 \\
+    \textbf{References / Bibliography} & \textbf{39} \\
+    \bottomrule
+\end{tabular*}\par}
+
+\newpage
+
+% =========================================================================
+% CHAPTERS (ARABIC PAGE NUMBERING)
+% =========================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =========================================================================
+% CHAPTER 1: INTRODUCTION
+% =========================================================================
+\chapter{Introduction}
+
+\section{Introduction to Project}
+Every organization, whether a manufacturing facility, an IT office, or a logistics company, needs an organized way to coordinate its daily workforce. Supervisors need to know each morning who has reported for work, which shifts are understaffed, who is on approved leave, and whether workers with specific technical skills are available for critical tasks.
+
+In traditional office and industrial setups, these tasks are handled manually using paper registers, punch cards, and disconnected spreadsheets. Supervisors spend valuable working hours checking physical sign-in books, calculating attendance hours by hand, and collecting paper leave slips. This manual approach is slow, prone to clerical mistakes, and vulnerable to proxy attendance (where one employee marks attendance for another). Furthermore, because spreadsheets saved on individual computers do not synchronize automatically, managers often lack an accurate picture of available staff when planning emergency shift replacements.
+
+To solve these practical challenges, we developed the \textbf{Workforce Optimization System} as a centralized web application. Built using the MERN stack (MongoDB, Express.js, React, Node.js), the platform replaces manual registers and scattered files with a clean web dashboard. It allows employees to clock in digitally with server-synchronized timestamps, lets managers balance daily shifts and approve leave requests with one click, and provides administrators with real-time attendance analytics.
+
+\section{Project Category}
+The Workforce Optimization System falls under the category of \textbf{Full-Stack Enterprise Web Applications} and \textbf{Human Resource Information Systems (HRIS)}. It combines automated record management, role-based access control, and visual analytics into a unified single-page web application using MongoDB, Express.js, React, and Node.js.
+
+\section{Objectives}
+\begin{itemize}[leftmargin=1.5em]
+    \item To build a centralized web application for managing employees, attendance, and shift schedules in one place.
+    \item To eliminate proxy attendance through a live digital clock widget that records accurate timestamps during check-in and check-out.
+    \item To maintain an organized skill matrix that tracks employee technical competencies and helps managers allocate suitable tasks.
+    \item To automate the employee leave application and supervisory approval workflow with clear status tracking.
+    \item To generate visual dashboard analytics displaying live attendance percentages and workforce availability for better planning.
+\end{itemize}
+
+\section{Problem Formulation}
+In medium to large organizations, workforce allocation can be viewed as assigning a set of available workers $E = \{e_1, e_2, \dots, e_n\}$ to operational tasks $T = \{t_1, t_2, \dots, t_m\}$ across three daily shifts (Morning, Evening, and Night). Each worker possesses a set of verified skills $S_i$, and each task requires a specific minimum skill level $S_{req}$.
+
+Under manual systems, managers make these shift and task assignments based on memory or outdated paper files. Because attendance logs and leave requests are not updated in real time, there is a noticeable time delay between when a shift starts and when managers find out which workers are absent:
+\begin{equation}
+    \text{Delay in Availability Reporting} = t_{\text{attendance register checked}} - t_{\text{shift start time}} > 0
+\end{equation}
+This delay causes machinery or customer orders to wait while supervisors scramble to find qualified replacements. The Workforce Optimization System solves this by automating the reporting pipeline. As soon as workers clock in using the web application, their status is updated to Present, Absent, or On Leave immediately in MongoDB and displayed on the manager's dashboard.
+
+\section{Identification/Reorganization of Need}
+During requirement gathering, we observed that supervisors spend roughly 20 to 30 minutes every morning simply verifying attendance registers and re-entering names into spreadsheets. The need for a dedicated web system was identified based on three practical requirements:
+\begin{enumerate}[label=\roman*., leftmargin=1.5em]
+    \item \textbf{Accurate Attendance Records:} Preventing proxy check-ins and reducing clerical errors caused by manual ledger entries.
+    \item \textbf{Organized Skill Tracking:} Helping supervisors quickly find which workers hold specific certifications or technical skills (e.g., CNC operation, React, or quality inspection) when assigning jobs.
+    \item \textbf{Quick Leave Approvals:} Giving supervisors instant visibility into who is already on leave before approving new requests, preventing unexpected staffing shortages.
+\end{enumerate}
+
+\section{Existing System}
+The existing system in most small and medium enterprises relies on traditional, non-automated methods:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Paper Attendance Registers:} Employees manually write their name and arrival time in a physical book. This method is slow, difficult to read, and easy to tamper with through proxy signatures.
+    \item \textbf{Disconnected Spreadsheets:} Individual department heads maintain separate Microsoft Excel sheets, leading to mismatched copies and duplicate data entry.
+    \item \textbf{Paper Leave Slips:} Leave requests are written on paper slips that frequently get misplaced on desks, delaying approvals by several days.
+    \item \textbf{No Skill Records on the Floor:} Employee qualification details remain locked in HR resume folders, making it impossible for floor managers to quickly check skills during urgent tasks.
+\end{itemize}
+
+\section{Proposed System}
+The proposed \textbf{Workforce Optimization System} replaces physical registers and disconnected files with a unified web portal. Key improvements include:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Single-Page Web Application:} Built with React 18 and Vite for instant page transitions without full-page reloads.
+    \item \textbf{Live Digital Clock:} Employees record daily attendance through an interactive clock widget that captures exact clock-in and clock-out times along with work mode (On-Site, Remote, or Field).
+    \item \textbf{Interactive Skill Matrix:} A searchable catalog categorizing technical competencies across Novice, Intermediate, and Expert levels.
+    \item \textbf{Online Leave Management:} Employees submit leave requests digitally, and managers can approve or reject them with a single click after checking current shift staffing.
+    \item \textbf{Real-Time Dashboard Charts:} Visual charts rendered with Recharts show daily attendance percentages, active workers on duty, and department-wise headcounts.
+\end{itemize}
+
+\section{Unique Features of the System}
+Key features that make the system practical and easy to use include:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Built-in Role Switcher:} An easy testing control that allows toggling between Admin, Manager, and Employee roles to verify access permissions instantly.
+    \item \textbf{Synchronized Clock Widget:} A client-side digital clock component that displays current time and tags attendance timestamps accurately.
+    \item \textbf{Categorized Skill Index:} Clear proficiency labeling (Novice, Intermediate, Expert) linked directly to employee profile cards.
+    \item \textbf{Automatic Availability Calculation:} Instant computation of present, absent, and on-leave percentages without needing manual formula entry.
+\end{enumerate}
+
+\newpage
+
+% =========================================================================
+% CHAPTER 2: REQUIREMENT ANALYSIS AND SYSTEM SPECIFICATION
+% =========================================================================
+\chapter{Requirement Analysis and System Specification}
+
+\section{Feasibility Study}
+Before starting development, we evaluated the feasibility of the project across technical, economic, and operational aspects:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Technical Feasibility:} We evaluated whether the chosen tools and frameworks could handle the system requirements reliably. The MERN stack (MongoDB, Express.js, React, Node.js) was selected because it allows using JavaScript across both frontend and backend. React with Vite provides fast page loading and modular component development. MongoDB stores data in JSON-like documents, making it easy to store and update dynamic records such as skills and shift schedules without complex database migrations. The development was carried out using standard tools like VS Code, Postman, and Node.js. Therefore, the project is technically feasible.
+
+    \item \textbf{Economic Feasibility:} All tools, runtimes, and libraries used in this project (Node.js, Express, React, Vite, Tailwind CSS, MongoDB Community Server) are open source and freely available. No paid commercial software licenses were required. The application can run on standard office computers or affordable cloud hosting. By replacing manual paperwork, physical registers, and printed forms, organizations save money on paper stationery and reduce time spent on manual record-keeping.
+
+    \item \textbf{Operational Feasibility:} The user interface is kept simple and straightforward so that employees and supervisors can use it without requiring technical training. The role-based interface ensures that users only see the features they need: employees see self-service attendance and leave options, while managers and admins see team rosters, approval buttons, and analytics. This makes the system practical and easy to adopt for daily operations.
+\end{itemize}
+
+\section{Software Requirement Specification Document}
+The Software Requirement Specification (SRS) outlines the hardware, software, and functional requirements necessary to develop and run the Workforce Optimization System.
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Hardware Requirements:}
+    \begin{itemize}
+        \item \textit{Client Machine:} Intel Core i3 (2.0 GHz) or equivalent AMD processor, 4 GB RAM, 10 GB available disk space, standard display monitor ($1366 \times 768$ resolution), keyboard, mouse, and internet or local network connection.
+        \item \textit{Server Machine:} Quad-core 2.4 GHz modern CPU, 8 GB RAM (16 GB recommended for multi-user deployment), 50 GB Solid State Drive (SSD), and stable network connection.
+    \end{itemize}
+
+    \item \textbf{Software Requirements:}
+    The software environment includes Windows 10/11, Ubuntu Linux, or macOS; React 18 with Vite and Tailwind CSS for frontend development; Node.js (LTS version) and Express.js for backend services; MongoDB (v6.0+) managed through Mongoose ODM; JSON Web Token (JWT) for user authentication and bcryptjs for password encryption; modern web browsers (Google Chrome, Microsoft Edge, Mozilla Firefox); and Visual Studio Code, Git, and Postman for development and API testing.
+
+    \item \textbf{Functional Requirements:}
+    \begin{enumerate}[leftmargin=1.5em]
+        \item \textit{User Authentication:} Secure login with registered email and password, password hashing with bcrypt, session handling via JWT, and safe logout.
+        \item \textit{Role-Based Access Control (RBAC):} Protecting pages and API routes so that Admin, Manager, and Employee users access only their authorized views.
+        \item \textit{Employee Management:} Adding new employees, viewing the employee directory, and updating departments and assigned shifts.
+        \item \textit{Attendance Logging:} Recording digital check-in and check-out times, tagging work modes (On-Site, Remote, Field), and calculating attendance status.
+        \item \textit{Skill Matrix:} Recording technical skills for each employee with proficiency levels (Novice, Intermediate, Expert).
+        \item \textit{Leave Management:} Allowing employees to submit leave requests with dates and reasons, and letting managers approve or reject them.
+        \item \textit{Dashboard and Analytics:} Displaying key metrics including total employee count, present count, leaves, and attendance percentage charts.
+        \item \textit{Performance Tracking:} Monitoring punctuality and attendance consistency across shifts.
+    \end{enumerate}
+
+    \item \textbf{Non-Functional Requirements:}
+    \begin{itemize}
+        \item \textit{Security:} User passwords are encrypted using bcrypt with 10 salt rounds before saving to MongoDB. Protected API endpoints verify the JWT token on every request.
+        \item \textit{Usability:} The user interface uses clear labels, color-coded badges, and responsive layouts that adjust smoothly between desktop and mobile screens.
+        \item \textit{Performance:} REST API response times remain under 250 milliseconds under normal operation, and Vite bundles assets efficiently for fast page rendering.
+        \item \textit{Reliability:} Database data remains persistent across server restarts, and API calls include error-handling to prevent server crashes.
+        \item \textit{Maintainability:} The project follows a clear separation between frontend components and backend controllers, routes, and Mongoose models.
+    \end{itemize}
+
+    \item \textbf{User Roles:} The system defines three user roles with distinct privileges, as summarized in Table 2.1.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{3cm} p{11cm}}
+        \toprule
+        \textbf{User Role} & \textbf{Responsibilities and Privileges} \\
+        \midrule
+        \textbf{Admin} & Full system access. Manages user accounts, assigns roles, configures shifts, views executive reports, and monitors overall system health. \\
+        \textbf{Manager} & Departmental operational control. Views departmental employees, tracks attendance in real time, inspects performance scores, approves or rejects leave requests, and updates daily shift rosters. \\
+        \textbf{Employee} & Self-service access. Records daily attendance using the digital clock widget, checks shift schedules, updates self-assessed skills, submits leave requests, and tracks leave approval status. \\
+        \bottomrule
+    \end{tabular*}
+    \caption{System User Roles and Access Responsibilities}
+\end{table}
+
+\section{Validation}
+Data integrity is maintained through checks implemented on both client and server sides:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Client-Side Validation:} HTML5 form validation and JavaScript checks ensure required fields are filled and email addresses follow proper formats before sending API requests.
+    \item \textbf{Server-Side Schema Validation:} Mongoose schemas enforce required fields, unique email indexes, and valid enum values (such as allowed user roles and shift names).
+    \item \textbf{Token Verification:} An Express.js authorization middleware checks the digital signature of the JWT token before allowing access to protected API endpoints.
+\end{itemize}
+
+\section{Expected Hurdles}
+During development, three main technical hurdles were identified and resolved:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Timezone and Clock Consistency:} Handling differences between client local time and server time by saving timestamps in UTC on the server to keep attendance logs accurate.
+    \item \textbf{Preventing Duplicate Leave Requests:} Disabling the submit button during API calls to prevent users from accidentally sending duplicate leave requests on double clicks.
+    \item \textbf{Session State on Page Reload:} Keeping authenticated users logged in after a browser refresh by storing the JWT token in browser storage and restoring user state when the app reloads.
+\end{enumerate}
+
+\section{SDLC Model to be Used}
+The development followed an \textbf{Agile / Iterative Development Model}. This approach made it possible to build the system module by module, test features continuously, and refine the design based on test results.
+
+The project was carried out in five practical iterations:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Iteration 1 (Requirements and Planning):} Gathering requirements, studying traditional workplace pain points, and drafting the initial database schemas.
+    \item \textbf{Iteration 2 (Architecture and UI Wireframes):} Designing dashboard mockups, finalizing MongoDB collections, and setting up Express.js route contracts.
+    \item \textbf{Iteration 3 (Core Backend and Authentication):} Building login and signup APIs, implementing bcrypt hashing, and configuring JWT auth middleware.
+    \item \textbf{Iteration 4 (Feature Module Development):} Developing the digital clock widget, workforce roster, skill matrix, and leave management portal.
+    \item \textbf{Iteration 5 (Testing and Final Fixes):} Running functional test cases (TC01--TC12), verifying role permissions, and polishing UI responsiveness.
+\end{enumerate}
+
+\newpage
+
+% =========================================================================
+% CHAPTER 3: SYSTEM DESIGN
+% =========================================================================
+\chapter{System Design}
+
+\section{Design Approach}
+The design follows a client-server architecture with a clear separation of concerns. The React frontend handles the presentation layer and client-side state, while the Node.js and Express backend exposes RESTful API endpoints for business logic and database queries. Data is exchanged between client and server using JSON over HTTP requests. This separation allows testing frontend components and backend routes independently without tight coupling.
+
+\section{Detail Design}
+The application is structured into five core functional modules:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Authentication Module:} Handles user registration, login, and password hashing using bcryptjs. Once credentials are verified, the backend signs a JSON Web Token (JWT) that encodes the user's ID and role.
+    \item \textbf{Attendance Module:} Manages digital clock-in and clock-out actions. It records server timestamps and compares arrival time against assigned shift hours to detect punctuality.
+    \item \textbf{Skill Matrix Module:} Links employee records to verified technical skills with proficiency tags (Novice, Intermediate, Expert), allowing managers to filter employees by competence.
+    \item \textbf{Leave Management Module:} Handles leave requests submitted by employees. Supervisors can review pending requests and approve or reject them, updating leave status in real time.
+    \item \textbf{Reporting and Analytics Module:} Calculates operational statistics such as daily attendance percentage, headcounts, and workforce availability rates for dashboard display.
+\end{itemize}
+
+\section{System Design Using Structured Tools}
+To formalize the architectural logic and data transformations, structured engineering representations were constructed:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{System Architecture:} The system architecture follows a clean multi-tier client-server structure, as illustrated in Figure 3.1. It comprises the Presentation Layer (React + Vite + Tailwind CSS), Application Layer (Node.js + Express.js REST API), Authentication Layer (JWT + bcryptjs Security Guard), and Database Layer (MongoDB + Mongoose ODM).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.1cm,
+        box/.style={rectangle, draw=black, thick, fill=blue!8, text width=6.5cm, align=center, minimum height=0.9cm, rounded corners=2pt},
+        arrow/.style={thick, ->, >=stealth}
+    ]
+        \node (user) [box, fill=gray!15] {\textbf{Users}\\Admin / Manager / Employee};
+        \node (pres) [box, below=of user] {\textbf{Presentation Layer}\\React + Vite + Tailwind CSS};
+        \node (app) [box, below=of pres] {\textbf{Application Layer}\\Node.js + Express.js REST API};
+        \node (auth) [box, below=of app] {\textbf{Authentication Layer}\\JWT + bcryptjs Security Guard};
+        \node (db) [box, below=of auth, fill=green!10] {\textbf{Database Layer}\\MongoDB + Mongoose ODM};
+
+        \draw [arrow] (user) -- (pres);
+        \draw [arrow] (pres) -- (app);
+        \draw [arrow] (app) -- (auth);
+        \draw [arrow] (auth) -- (db);
+    \end{tikzpicture}
+    \caption{Multi-Tier Client-Server System Architecture}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Data Flow Diagram (DFD) Level 0 -- Context Diagram:} The Level 0 Context Diagram (Figure 3.2) abstracts the entire system into a single central process interacting with the three primary user entities: Admin, Manager and Employee.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        entity/.style={rectangle, draw=black, thick, fill=blue!10, text width=2.4cm, align=center, minimum height=1.1cm},
+        process/.style={circle, draw=black, thick, fill=orange!15, text width=3.2cm, align=center, minimum height=3.2cm},
+        arrow/.style={thick, <->, >=stealth}
+    ]
+        \node (sys) [process] {\textbf{Workforce Optimization System}};
+        \node (adm) [entity, above left=1.2cm and 2.5cm of sys] {\textbf{Admin}};
+        \node (mgr) [entity, left=2.8cm of sys] {\textbf{Manager}};
+        \node (emp) [entity, below left=1.2cm and 2.5cm of sys] {\textbf{Employee}};
+
+        \draw [arrow] (adm) -- node[above, sloped, font=\small] {Admin Controls / Reports} (sys);
+        \draw [arrow] (mgr) -- node[above, font=\small] {Shift / Leave Mgmt} (sys);
+        \draw [arrow] (emp) -- node[below, sloped, font=\small] {Clock / Leave Requests} (sys);
+    \end{tikzpicture}
+    \caption{Data Flow Diagram (DFD) Level 0 -- Context Diagram}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Data Flow Diagram (DFD) Level 1 -- Functional Decomposition:} The Level 1 DFD (Figure 3.3) decomposes the central process into five core functional processes: Authentication (1.0), Employee Management (2.0), Attendance Management (3.0), Performance \& Reporting (4.0) and Leave \& Skill Management (5.0).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        proc/.style={rectangle, draw=black, thick, fill=blue!8, text width=2.7cm, align=center, minimum height=1.1cm, rounded corners=3pt},
+        store/.style={cylinder, draw=black, thick, fill=green!15, shape border rotate=90, aspect=0.25, text width=2.0cm, align=center, minimum height=1.4cm},
+        user/.style={rectangle, draw=black, thick, fill=gray!20, text width=1.8cm, align=center, minimum height=1.0cm},
+        arrow/.style={thick, ->, >=stealth}
+    ]
+        \node (u) [user] {\textbf{User}};
+        \node (p1) [proc, right=1.2cm of u] {\textbf{1.0 Auth}\\\small JWT Engine};
+        \node (p2) [proc, right=1.2cm of p1] {\textbf{2.0 Employee}\\\small Directory};
+        \node (p3) [proc, below=1.4cm of p2] {\textbf{3.0 Attendance}\\\small Live Clock};
+        \node (p4) [proc, below=1.4cm of p1] {\textbf{4.0 Performance}\\\small Analytics};
+        \node (p5) [proc, left=1.2cm of p4] {\textbf{5.0 Leave \& Skill}\\\small Approvals};
+        \node (db) [store, below=1.2cm of p3] {\textbf{MongoDB}\\\small Database};
+
+        \draw [arrow] (u) -- (p1);
+        \draw [arrow] (p1) -- (p2);
+        \draw [arrow] (p2) -- (p3);
+        \draw [arrow] (p3) -- (p4);
+        \draw [arrow] (p4) -- (p5);
+        \draw [arrow] (p2) |- (db);
+        \draw [arrow] (p3) -- (db);
+        \draw [arrow] (p4) |- (db);
+        \draw [arrow] (p5) |- (db);
+    \end{tikzpicture}
+    \caption{Data Flow Diagram (DFD) Level 1 -- Functional Decomposition}
+\end{figure}
+
+\section{User Interface Design}
+The interface is designed for daily workplace use with an emphasis on clarity:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Color Scheme:} The application uses a clean dark slate theme with color-coded status badges: green for Present and Approved, red for Absent and Rejected, and amber for Pending and Late.
+    \item \textbf{Layout Structure:} A persistent top navigation bar provides branding, current system time, and a user profile button. A collapsible sidebar allows switching between modules, while the central workspace displays data tables and metric cards.
+    \item \textbf{Interactive Widgets:} Includes an SVG-based live digital clock for attendance marking and Recharts visual graphs for attendance and skill summaries.
+\end{itemize}
+
+\section{Database Design}
+The system employs MongoDB, a document-oriented NoSQL database. Schema structures are governed through Mongoose ODM, enforcing type safety, required attributes and foreign-key referencing via `ObjectId`.
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Database Schema Specifications:} The four primary database collections used by the platform are detailed in Tables 3.1 through 3.4 below.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} llll}
+        \toprule
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Constraint} & \textbf{Description} \\
+        \midrule
+        \_id & ObjectId & Primary Key & Unique document identifier \\
+        name & String & Required & Full employee / user name \\
+        email & String & Unique, Required & Corporate email address (login credential) \\
+        password & String & Required & Salted and hashed password string \\
+        role & String & Enum: Admin/Manager/Employee & Security access tier \\
+        department & String & Required & Assigned organizational department \\
+        shift & String & Required & Assigned shift window (Morning/Evening/Night) \\
+        createdAt & Date & Default: Now & User account registration timestamp \\
+        \bottomrule
+    \end{tabular*}
+    \caption{User Collection Schema Specification}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} llll}
+        \toprule
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Constraint} & \textbf{Description} \\
+        \midrule
+        \_id & ObjectId & Primary Key & Unique attendance record ID \\
+        employee & ObjectId & Ref: User, Required & Reference to the employee document \\
+        date & Date & Required & Date of attendance marking \\
+        status & String & Enum: Present/Absent/Late & Attendance state \\
+        clockIn & String & Optional & Recorded arrival timestamp \\
+        clockOut & String & Optional & Recorded departure timestamp \\
+        workMode & String & Enum: On-Site/Remote/Field & Operational deployment mode \\
+        \bottomrule
+    \end{tabular*}
+    \caption{Attendance Collection Schema Specification}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} llll}
+        \toprule
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Constraint} & \textbf{Description} \\
+        \midrule
+        \_id & ObjectId & Primary Key & Unique skill mapping ID \\
+        employee & ObjectId & Ref: User, Required & Employee possessing the skill \\
+        skillName & String & Required & Name of technical competency \\
+        level & String & Enum: Novice/Intermediate/Expert & Assessed proficiency level \\
+        category & String & Required & Technical category (e.g., Mechanical, Software) \\
+        \bottomrule
+    \end{tabular*}
+    \caption{Skill Collection Schema Specification}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} llll}
+        \toprule
+        \textbf{Field Name} & \textbf{Data Type} & \textbf{Constraint} & \textbf{Description} \\
+        \midrule
+        \_id & ObjectId & Primary Key & Unique leave application ID \\
+        employee & ObjectId & Ref: User, Required & Employee submitting the request \\
+        startDate & Date & Required & Commencement date of leave \\
+        endDate & Date & Required & Conclusion date of leave \\
+        reason & String & Required & Explanatory rationale \\
+        status & String & Enum: Pending/Approved/Rejected & Supervisory decision status \\
+        leaveCategory & String & Enum: Sick/Annual/Casual & Category of leave quota \\
+        \bottomrule
+    \end{tabular*}
+    \caption{Leave Collection Schema Specification}
+\end{table}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Entity-Relationship (ER) Modeling:} The Entity-Relationship Diagram (Figure 3.4) models the cardinality and relationships connecting the User entity to Attendance, Skill and Leave documents.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        entity/.style={rectangle, draw=black, thick, fill=blue!15, text width=2.8cm, align=center, minimum height=1.0cm, rounded corners=2pt},
+        rel/.style={diamond, draw=black, thick, fill=orange!15, text width=1.6cm, align=center, aspect=1.3, inner sep=0pt},
+        line/.style={thick, -}
+    ]
+        \node (user) [entity] {\textbf{USER}};
+        
+        \node (has_att) [rel, below left=1.5cm and 2.2cm of user] {\small logs};
+        \node (sub_leave) [rel, below=1.6cm of user] {\small submits};
+        \node (has_skill) [rel, below right=1.5cm and 2.2cm of user] {\small possesses};
+        
+        \node (att) [entity, below=1.2cm of has_att] {\textbf{ATTENDANCE}};
+        \node (leave) [entity, below=1.2cm of sub_leave] {\textbf{LEAVE}};
+        \node (skill) [entity, below=1.2cm of has_skill] {\textbf{SKILL}};
+
+        \draw [line] (user) -- node[above left] {1} (has_att);
+        \draw [line] (has_att) -- node[left] {N} (att);
+
+        \draw [line] (user) -- node[left] {1} (sub_leave);
+        \draw [line] (sub_leave) -- node[left] {N} (leave);
+
+        \draw [line] (user) -- node[above right] {1} (has_skill);
+        \draw [line] (has_skill) -- node[right] {N} (skill);
+    \end{tikzpicture}
+    \caption{Entity-Relationship (ER) Diagram}
+\end{figure}
+
+\section{Methodology}
+The operational methodology follows a standard client-server request-response model:
+\begin{enumerate}[leftmargin=1.5em]
+    \item The user initiates an action in the browser (such as logging in, clocking attendance, or submitting a leave form).
+    \item The React client sends an asynchronous HTTP request (GET, POST, PUT, DELETE) carrying JSON data and the authorization JWT token header to the Express.js server.
+    \item The backend middleware checks the JWT signature and validates the input payload.
+    \item The route controller handles the business logic and queries or updates MongoDB collections via Mongoose ODM.
+    \item The server sends a JSON response back to the client, and React updates the component state to give immediate visual feedback.
+\end{enumerate}
+
+The complete execution flow is shown in the system flowchart in Figure 3.5.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        startstop/.style={rectangle, rounded corners=12pt, minimum width=2.8cm, minimum height=0.8cm, text centered, draw=black, fill=red!15, thick},
+        io/.style={trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=2.8cm, minimum height=0.8cm, text centered, draw=black, fill=blue!15, thick},
+        process/.style={rectangle, minimum width=3.4cm, minimum height=0.8cm, text centered, draw=black, fill=yellow!15, thick},
+        decision/.style={diamond, minimum width=2.6cm, minimum height=1.6cm, text centered, draw=black, fill=green!15, thick, aspect=1.4},
+        arrow/.style={thick, ->, >=stealth}
+    ]
+        \node (start) [startstop] {Start};
+        \node (login) [io, below=0.7cm of start] {Enter Login Credentials};
+        \node (dec) [decision, below=0.7cm of login] {Valid?};
+        \node (err) [process, left=1.2cm of dec] {Display Error};
+        \node (dash) [process, below=0.8cm of dec] {Open Role Dashboard};
+        \node (mod) [process, below=0.7cm of dash] {Select Module \& Action};
+        \node (req) [process, below=0.7cm of mod] {Process Express.js Request};
+        \node (db) [io, below=0.7cm of req] {Read / Update MongoDB};
+        \node (disp) [process, below=0.7cm of db] {Render UI Response};
+        \node (stop) [startstop, below=0.7cm of disp] {End};
+
+        \draw [arrow] (start) -- (login);
+        \draw [arrow] (login) -- (dec);
+        \draw [arrow] (dec) -- node[above] {No} (err);
+        \draw [arrow] (err) |- (login);
+        \draw [arrow] (dec) -- node[right] {Yes} (dash);
+        \draw [arrow] (dash) -- (mod);
+        \draw [arrow] (mod) -- (req);
+        \draw [arrow] (req) -- (db);
+        \draw [arrow] (db) -- (disp);
+        \draw [arrow] (disp) -- (stop);
+    \end{tikzpicture}
+    \caption{System Execution and Authentication Flowchart}
+\end{figure}
+
+\newpage
+
+% =========================================================================
+% CHAPTER 4: IMPLEMENTATION, TESTING AND MAINTENANCE
+% =========================================================================
+\chapter{Implementation, Testing and Maintenance}
+
+\section{Introduction to Tools and Technologies}
+The system is built using the MERN stack. Each technology in the stack was chosen based on its suitability for our project requirements:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Frontend Technologies:}
+    \begin{itemize}
+        \item \textit{React 18:} Used for building a component-based single-page application. Reusable components (such as modal popups, tables, and buttons) keep the frontend code organized and maintainable.
+        \item \textit{Vite:} Used as the local development server and build tool. It provides instant Hot Module Replacement (HMR), making frontend coding and testing much faster compared to older build tools.
+        \item \textit{Tailwind CSS:} A utility-first CSS framework that lets us style components directly inside JSX. It helps maintain a consistent color theme and responsive layout across different screen sizes.
+        \item \textit{Recharts:} A charting library built on React components and SVG. We used it to display interactive bar charts and pie charts on the dashboard.
+        \item \textit{Lucide React:} An icon package providing clean, lightweight icons for navigation buttons, status indicators, and actions.
+    \end{itemize}
+
+    \item \textbf{Backend Technologies:}
+    \begin{itemize}
+        \item \textit{Node.js:} An asynchronous JavaScript runtime built on Chrome's V8 engine that runs the backend server and handles concurrent API calls efficiently.
+        \item \textit{Express.js:} A lightweight web framework for Node.js used to set up REST API routes, handle HTTP requests, and manage authentication middleware.
+        \item \textit{MongoDB:} A NoSQL database that stores data in JSON-like documents. It provides the flexibility to store varying employee skills and attendance logs without needing rigid relational tables.
+        \item \textit{Mongoose ODM:} An Object Data Modeling library used to define data schemas, enforce required fields, and manage relationships between collections using object references.
+    \end{itemize}
+
+    \item \textbf{Security and Authentication:}
+    \begin{itemize}
+        \item \textit{JSON Web Tokens (JWT):} Used for stateless session management. After login, a signed token is sent to the client, which is verified on every subsequent request to protect private routes.
+        \item \textit{bcryptjs:} Used for hashing user passwords with 10 salt rounds before saving them to the database, ensuring passwords are never stored in plain text.
+    \end{itemize}
+\end{itemize}
+
+\section{Coding Standards}
+To keep the codebase readable and easy to maintain across team members, standard coding practices were followed:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Modular Directory Structure:} Clear separation between frontend files (`client/src/components`, `client/src/pages`) and backend files (`server/controllers`, `server/models`, `server/routes`).
+    \item \textbf{Consistent Naming Conventions:} CamelCase naming for variables, functions, and API endpoints; PascalCase for React components and Mongoose models; uppercase with underscores for constants.
+    \item \textbf{Environment Isolation:} Sensitive variables (database connection URIs, JWT secret keys, port numbers) are stored inside `.env` configuration files and kept out of public repositories.
+    \item \textbf{Error Handling:} Asynchronous operations use try-catch blocks, and Express route handlers return meaningful HTTP status codes and error messages.
+\end{enumerate}
+
+\section{Project Scheduling Tools}
+The project development was planned and tracked across a 12-week schedule divided into six 2-week milestones, as shown in Table 4.1.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lll}
+        \toprule
+        \textbf{Phase / Milestone} & \textbf{Duration} & \textbf{Key Deliverables} \\
+        \midrule
+        Phase 1: Analysis \& SRS & Weeks 1--2 & Requirements gathering, feasibility study, SRS documentation \\
+        Phase 2: Architectural Design & Weeks 3--4 & UI wireframing, schema modeling, DFD and ER diagrams \\
+        Phase 3: Core Backend \& Auth & Weeks 5--6 & Express server setup, MongoDB connection, JWT \& bcryptjs \\
+        Phase 4: Frontend Development & Weeks 7--8 & React component building, Tailwind styling, Live Clock widget \\
+        Phase 5: Feature Integration & Weeks 9--10 & Skill matrix, leave workflow, Recharts graphical analytics \\
+        Phase 6: Testing \& Finalization & Weeks 11--12 & Functional test execution (TC01--TC12), bug fixing, reporting \\
+        \bottomrule
+    \end{tabular*}
+    \caption{Project Implementation Schedule}
+\end{table}
+
+\section{Testing Techniques and Test Plans}
+Testing was conducted throughout development to ensure all features function as expected:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Testing Strategies Employed:}
+    \begin{itemize}
+        \item \textit{Unit Testing:} Checking individual utility functions such as attendance percentage formulas, date formatting, and password verification.
+        \item \textit{Integration Testing:} Testing communication between the React frontend, Express API routes, and MongoDB database queries.
+        \item \textit{Role Access Testing:} Verifying that non-admin accounts cannot access restricted manager or administrator endpoints.
+        \item \textit{Responsive UI Testing:} Checking page layouts across desktop monitors, laptops, and mobile browser viewports.
+    \end{itemize}
+
+    \item \textbf{Comprehensive Functional Test Cases:} Twelve functional test cases covering major system workflows are documented in Table 4.2.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    {\fontsize{10pt}{12pt}\selectfont
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lp{2.8cm}p{4.2cm}p{4.2cm}c}
+        \toprule
+        \textbf{ID} & \textbf{Test Case} & \textbf{Input / Action} & \textbf{Expected Result} & \textbf{Status} \\
+        \midrule
+        TC01 & User Login & Enter valid registered email and password & Successful authentication, JWT stored, dashboard rendered & Pass \\
+        TC02 & Invalid Login & Enter incorrect email or password & Authentication rejected, descriptive error displayed & Pass \\
+        TC03 & Role Access & Authenticate under Admin, Manager and Employee tiers & Access strictly bounded by role permissions & Pass \\
+        TC04 & Employee Records & Navigate to Employee Directory & Full employee directory rendered with department tags & Pass \\
+        TC05 & Attendance Clock & Trigger digital clock-in / clock-out widget & Timestamp logged in MongoDB, live status updated & Pass \\
+        TC06 & Live Performance & Access live performance monitoring portal & Real-time punctuality scores and metrics displayed & Pass \\
+        TC07 & Shift Rostering & Modify shift allocation on Workforce Roster & Shift updated in database and reflected on roster table & Pass \\
+        TC08 & Skill Matrix & Open Skill Matrix and filter competencies & Tagged skills displayed with accurate proficiency levels & Pass \\
+        TC09 & Leave Management & Submit leave request; review in supervisor portal & Request logged as Pending; status changed to Approved & Pass \\
+        TC10 & Dashboard KPIs & Access central dashboard upon login & Real-time employee counts and availability stats shown & Pass \\
+        TC11 & Profile View & Access Employee Profile section & Logged-in user's assigned shift and details displayed & Pass \\
+        TC12 & User Logout & Click logout button in navigation bar & JWT token cleared from storage, redirected to login & Pass \\
+        \bottomrule
+    \end{tabular*}}
+    \caption{Comprehensive Functional Test Cases (TC01--TC12)}
+\end{table}
+
+\section{System Maintenance}
+After deployment, regular system maintenance includes keeping npm packages updated to patch known vulnerabilities, taking regular MongoDB database backups, and checking application logs for unhandled errors.
+
+\newpage
+
+% =========================================================================
+% CHAPTER 5: RESULTS AND DISCUSSIONS
+% =========================================================================
+\chapter{Results and Discussions}
+
+\section{User Interface Representation}
+The Workforce Optimization System provides a simple and user-friendly interface for managing workforce-related activities. The system contains different screens for login, dashboard, employee management, attendance, live performance tracking, workforce roster, skills, leave management, automated report generation, and employee profile.
+
+The following sections present the major output screens of the developed system along with backend database verification and analytical results.
+
+\section{Snapshots with Details}
+The core operational screens of the developed application are detailed below using illustrative interface representations:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Login Screen:} The Login Screen is the entry point of the Workforce Optimization System. Users enter their login credentials to access the system. The screen contains the required login fields and a login button. After successful authentication, the user is redirected to the appropriate section of the system according to the assigned role (Admin, Manager, or Employee).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{login.png}{%
+        \includegraphics[width=0.30\textwidth]{login.png}%
+    }{%
+        \fbox{\parbox[c][5.5cm][c]{0.50\textwidth}{\centering \textbf{[Space for login.png]}\\[0.2cm]\small Insert login.png here}}%
+    }
+    \caption{Login Screen}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Dashboard Screen:} The Dashboard provides an overview of important workforce information. It displays major statistics related to employees, attendance, skills, and leave requests. The dashboard also provides graphical information and high-level metric cards that help users understand workforce status quickly.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{dashboard.png}{%
+        \includegraphics[width=0.90\textwidth]{dashboard.png}%
+    }{%
+        \fbox{\parbox[c][6.5cm][c]{0.90\textwidth}{\centering \textbf{[Space for dashboard.png]}\\[0.2cm]\small Insert dashboard.png here}}%
+    }
+    \caption{Dashboard Screen}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Employee Directory:} The Employee Directory provides a centralized view of employee information. It displays the employees available in the system, their assigned departments, shift schedules, and tagged skills, and provides an organized interface for managing workforce records.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{employees.png}{%
+        \includegraphics[width=0.90\textwidth]{employees.png}%
+    }{%
+        \fbox{\parbox[c][6.5cm][c]{0.90\textwidth}{\centering \textbf{[Space for employees.png]}\\[0.2cm]\small Insert employees.png here}}%
+    }
+    \caption{Employee Directory Screen}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Attendance Management and Live Clock:} The Attendance Management screen provides information about employee attendance. Users can view attendance-related records, inspect daily shift rosters, and utilize the live clock widget for accurate clock-in and clock-out tracking.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{attendance.png}{%
+        \includegraphics[width=0.90\textwidth]{attendance.png}%
+    }{%
+        \fbox{\parbox[c][6.5cm][c]{0.90\textwidth}{\centering \textbf{[Space for attendance.png]}\\[0.2cm]\small Insert attendance.png here}}%
+    }
+    \caption{Attendance Management Screen}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Live Performance Tracking:} The Performance Screen provides live tracking of workforce punctuality, attendance consistency, and efficiency metrics across selected time intervals (Today, Week, Month, Year).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{performance.png}{%
+        \includegraphics[width=0.90\textwidth]{performance.png}%
+    }{%
+        \fbox{\parbox[c][6.5cm][c]{0.90\textwidth}{\centering \textbf{[Space for performance.png]}\\[0.2cm]\small Insert performance.png here}}%
+    }
+    \caption{Live Performance Analytics Screen}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Workforce Roster:} The Workforce Roster provides an organized view of the available workforce across operational shifts. It helps users view employee-related information, detect staffing shortages, and monitor active workers on the floor.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{roster.png}{%
+        \includegraphics[width=0.90\textwidth]{roster.png}%
+    }{%
+        \fbox{\parbox[c][6.5cm][c]{0.90\textwidth}{\centering \textbf{[Space for roster.png]}\\[0.2cm]\small Insert roster.png here}}%
+    }
+    \caption{Workforce Roster}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Skill Matrix:} The Skill Matrix provides information about the skills associated with employees. It allows workforce skills to be viewed in an organized manner across different proficiency levels. The skill information helps in understanding the available competencies within the workforce and assigning the right employees to suitable tasks.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{skills.png}{%
+        \includegraphics[width=0.90\textwidth]{skills.png}%
+    }{%
+        \fbox{\parbox[c][6.5cm][c]{0.90\textwidth}{\centering \textbf{[Space for skills.png]}\\[0.2cm]\small Insert skills.png here}}%
+    }
+    \caption{Employee Skill Matrix}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Leave Management:} The Leave Management screen displays employee leave-related information. Leave requests can be submitted by employees and viewed through this module along with their available approval status.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{leaves.png}{%
+        \includegraphics[width=0.90\textwidth]{leaves.png}%
+    }{%
+        \fbox{\parbox[c][6.5cm][c]{0.90\textwidth}{\centering \textbf{[Space for leaves.png]}\\[0.2cm]\small Insert leaves.png here}}%
+    }
+    \caption{Leave Management Screen}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Automated Report Generation:} The Automated Report Generation screen demonstrates how the platform compiles and exports workforce records for administrative and supervisory review. Users can select custom date ranges, departments, and shifts to generate consolidated summaries such as Daily Attendance Logs, Workforce Utilization Summaries, and Employee Performance Reports. The system dynamically aggregates records from the MongoDB database and enables users to preview and export the compiled information directly into downloadable formats such as PDF. This automated mechanism reduces manual paperwork, ensures transparent compliance documentation, and accelerates organizational decision-making.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{report.png}{%
+        \includegraphics[width=0.90\textwidth]{report.png}%
+    }{%
+        \fbox{\parbox[c][6.5cm][c]{0.90\textwidth}{\centering \textbf{[Space for report.png / report\_generation.png]}\\[0.2cm]\small Insert report.png here}}%
+    }
+    \caption{Automated Report Generation Screen}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Employee Profile:} The Employee Profile screen displays information related to the logged-in employee. It provides a separate self-service interface for viewing personal profile details, assigned shift hours, and individual attendance history.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{profile.png}{%
+        \includegraphics[width=0.90\textwidth]{profile.png}%
+    }{%
+        \fbox{\parbox[c][6.5cm][c]{0.90\textwidth}{\centering \textbf{[Space for profile.png]}\\[0.2cm]\small Insert profile.png here}}%
+    }
+    \caption{Employee Profile Screen}
+\end{figure}
+
+\section{Backend Database Representation}
+To verify system behavior under typical workplace conditions, sample employee and attendance records were loaded into MongoDB. Table 5.1 summarizes the test dataset used during verification.
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lp{5.0cm}r}
+        \toprule
+        \textbf{Metric Parameter} & \textbf{Operational Meaning} & \textbf{Observed Value} \\
+        \midrule
+        Total Registered Users & Total accounts active across all roles & 8 \\
+        Present Employees & Employees actively clocked into current shift & 6 \\
+        Absent Employees & Scheduled workers not registered on site & 1 \\
+        Employees on Leave & Personnel with verified approved leave status & 1 \\
+        Attendance / Availability & Percentage of active staff ready on floor & 75\% \\
+        Skills in Catalog & Distinct technical competencies tracked & 10 \\
+        Pending Leave Requests & Leave submissions requiring review & 2 \\
+        \bottomrule
+    \end{tabular*}
+    \caption{Sample System Workforce Statistics}
+\end{table}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Attendance Analysis and Mathematical Formulation:} The dashboard calculates the daily attendance percentage using the formula:
+    \begin{equation}
+        \text{Attendance Percentage} = \left( \frac{\text{Present Employees}}{\text{Total Employees}} \right) \times 100
+    \end{equation}
+    Substituting the numbers from our test environment (6 present out of 8 total):
+    \begin{equation}
+        \text{Attendance Percentage} = \left( \frac{6}{8} \right) \times 100 = 75\%
+    \end{equation}
+    The dashboard correctly displays an availability rate of 75\%, confirming that the frontend Recharts component matches the data returned by the backend API.
+
+    \item \textbf{Attendance Distribution Chart:} Figure 5.11 depicts the employee attendance distribution across Present, Absent, and On-Leave states.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \draw[thick, ->] (0,0) -- (8,0) node[right] {\small Status};
+        \draw[thick, ->] (0,0) -- (0,4.5) node[above] {\small Employees};
+        
+        \foreach \y in {1, 2, 3, 4, 5, 6}
+            \draw (0.1, \y*0.6) -- (-0.1, \y*0.6) node[left] {\small \y};
+            
+        \draw[fill=blue!60, draw=blue!90] (1.0, 0) rectangle (2.5, 3.6);
+        \node at (1.75, 3.9) {\bfseries 6};
+        \node at (1.75, -0.4) {\small Present};
+        
+        \draw[fill=red!50, draw=red!80] (3.5, 0) rectangle (5.0, 0.6);
+        \node at (4.25, 0.9) {\bfseries 1};
+        \node at (4.25, -0.4) {\small Absent};
+        
+        \draw[fill=orange!50, draw=orange!80] (6.0, 0) rectangle (7.5, 0.6);
+        \node at (6.75, 0.9) {\bfseries 1};
+        \node at (6.75, -0.4) {\small On Leave};
+    \end{tikzpicture}
+    \caption{Attendance Distribution Analysis Chart}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Workforce Resource Catalog Chart:} Figure 5.12 represents the comparative volume between total registered users, indexed technical skills, and processed leave requests.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \draw[thick, ->] (0,0) -- (8,0) node[right] {\small Category};
+        \draw[thick, ->] (0,0) -- (0,5.5) node[above] {\small Count};
+        
+        \foreach \y in {2, 4, 6, 8, 10}
+            \draw (0.1, \y*0.45) -- (-0.1, \y*0.45) node[left] {\small \y};
+            
+        \draw[fill=blue!50] (1.0, 0) rectangle (2.5, 8*0.45);
+        \node at (1.75, 8*0.45 + 0.3) {\bfseries 8};
+        \node at (1.75, -0.4) {\small Users};
+        
+        \draw[fill=green!50] (3.5, 0) rectangle (5.0, 10*0.45);
+        \node at (4.25, 10*0.45 + 0.3) {\bfseries 10};
+        \node at (4.25, -0.4) {\small Skills};
+        
+        \draw[fill=purple!50] (6.0, 0) rectangle (7.5, 2*0.45);
+        \node at (6.75, 2*0.45 + 0.3) {\bfseries 2};
+        \node at (6.75, -0.4) {\small Leaves};
+    \end{tikzpicture}
+    \caption{Workforce Metrics and Resource Catalog Chart}
+\end{figure}
+
+% =========================================================================
+% CHAPTER 6: CONCLUSION AND FUTURE SCOPE
+% =========================================================================
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+The \textbf{Workforce Optimization System} was designed and built to address the everyday difficulties of managing employee shifts, attendance, and leave requests using manual registers and spreadsheets. By bringing these tasks into a single full-stack web application, the system makes it easier for supervisors to track who is working, assign staff to appropriate shifts, and approve leaves without paperwork delays.
+
+The application uses React and Vite on the frontend, Express.js and Node.js on the backend, and MongoDB for database storage. User authentication is secured using bcrypt password hashing and JSON Web Tokens (JWT), with distinct access levels for Admin, Manager, and Employee accounts. Key features such as the digital clock widget, dynamic skill matrix, and visual dashboard charts were built and tested successfully.
+
+Testing with sample data confirmed that all functional test cases (TC01 to TC12) passed without issues. The dashboard calculated an accurate 75\% attendance availability based on active employees on site, matching database records. Overall, the system demonstrates how modern open-source web technologies can automate routine administrative workflows, reduce clerical errors, and improve day-to-day workforce coordination.
+
+\section{Future Scope}
+While the Workforce Optimization System successfully fulfills all prescribed functional and operational objectives, several practical and easily implementable enhancements can be added in future versions:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Automated Email Notifications:} Integrating email notification services (such as Nodemailer) to automatically alert employees when their leave requests are approved or rejected, and notify managers when new requests are submitted.
+    \item \textbf{Excel and CSV Data Import/Export:} Adding bulk-upload functionality via CSV files for quickly importing employee records into MongoDB, and providing one-click export of monthly attendance logs to Microsoft Excel (.xlsx) format.
+    \item \textbf{Interactive Shift Calendar View:} Incorporating a visual calendar component (such as FullCalendar) into the dashboard so employees and supervisors can view monthly shift schedules, company holidays, and approved leaves at a glance.
+    \item \textbf{Progressive Web App (PWA) Support:} Converting the web application into a Progressive Web App by adding service workers and a web manifest, allowing staff members to install the app on their mobile phones for convenient daily attendance clock-in.
+    \item \textbf{Overtime and Working Hours Calculator:} Implementing automated computation of overtime hours based on recorded clock-in and clock-out timestamps, allowing managers to easily track extra working hours during month-end reviews.
+    \item \textbf{Internal Employee Query and Helpdesk Module:} Providing a simple ticket submission system where employees can request attendance corrections or submit workplace-related queries directly to their supervisors.
+\end{enumerate}
+
+\newpage
+
+% =========================================================================
+% REFERENCES / BIBLIOGRAPHY
+% =========================================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{References / Bibliography}
+
+\bibitem{react_docs}
+React Documentation, \emph{React -- A JavaScript library for building user interfaces}, Meta Open Source, 2024. Available: \url{https://react.dev/}
+
+\bibitem{vite_docs}
+Vite Documentation, \emph{Vite: Next Generation Frontend Tooling}, Y. Evan, 2024. Available: \url{https://vitejs.dev/}
+
+\bibitem{nodejs_docs}
+Node.js Documentation, \emph{Node.js JavaScript Runtime Environment}, OpenJS Foundation, 2024. Available: \url{https://nodejs.org/en/docs/}
+
+\bibitem{express_docs}
+Express.js Documentation, \emph{Fast, unopinionated, minimalist web framework for Node.js}, OpenJS Foundation, 2024. Available: \url{https://expressjs.com/}
+
+\bibitem{mongodb_docs}
+MongoDB Documentation, \emph{The Developer Data Platform for modern applications}, MongoDB Inc., 2024. Available: \url{https://www.mongodb.com/docs/}
+
+\bibitem{tailwind_docs}
+Tailwind CSS Documentation, \emph{A utility-first CSS framework for rapid UI development}, Tailwind Labs Inc., 2024. Available: \url{https://tailwindcss.com/docs}
+
+\bibitem{jwt_rfc}
+M. Jones, J. Bradley, and N. Sakimura, \emph{JSON Web Token (JWT)}, RFC 7519, Internet Engineering Task Force (IETF), 2015. Available: \url{https://datatracker.ietf.org/doc/html/rfc7519}
+
+\bibitem{bcrypt_paper}
+N. Provos and D. Mazi{\`e}res, ``A Future-Adaptable Password Scheme,'' in \emph{Proceedings of the FREENIX Track: 1999 USENIX Annual Technical Conference}, Monterey, CA, 1999, pp. 81--92.
+
+\bibitem{sommerville}
+I. Sommerville, \emph{Software Engineering}, 10th ed. Boston, MA: Pearson Education, 2016.
+
+\bibitem{pressman}
+R. S. Pressman and B. R. Maxim, \emph{Software Engineering: A Practitioner's Approach}, 9th ed. New York, NY: McGraw-Hill Education, 2020.
+
+\end{thebibliography}
+
+\end{document}
